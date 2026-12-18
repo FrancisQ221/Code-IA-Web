@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="favWheel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="55%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="favCode" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="45%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="40" fill="#0f131c" />
+  <path
+    d="M 157 67 A 59 59 0 1 0 157 133"
+    fill="none"
+    stroke="url(#favWheel)"
+    stroke-width="14"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 50 100 L 92 100 M 102 108 L 102 154"
+    fill="none"
+    stroke="#6366F1"
+    stroke-width="13"
+    stroke-linecap="round"
+  />
+  <line x1="22" y1="88" x2="54" y2="88" stroke="#06B6D4" stroke-width="6" stroke-linecap="round" />
+  <line x1="16" y1="100" x2="54" y2="100" stroke="#06B6D4" stroke-width="6" stroke-linecap="round" />
+  <line x1="22" y1="112" x2="54" y2="112" stroke="#6366F1" stroke-width="6" stroke-linecap="round" />
+  <g
+    fill="none"
+    stroke="#0f131c"
+    stroke-width="22"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M 118 75 L 92 100 L 118 125" />
+    <line x1="145" y1="69" x2="127" y2="131" />
+    <path d="M 155 75 L 181 100 L 155 125" />
+  </g>
+  <g
+    fill="none"
+    stroke="url(#favCode)"
+    stroke-width="13"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M 118 75 L 92 100 L 118 125" />
+    <line x1="145" y1="69" x2="127" y2="131" />
+    <path d="M 155 75 L 181 100 L 155 125" />
+  </g>
+</svg>

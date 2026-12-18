@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --radius: 0.25rem;
+  --background: oklch(15% 0.02 265);
+  --foreground: oklch(98% 0.005 250);
+  --card: oklch(20% 0.035 265);
+  --primary: oklch(58.5% 0.204 277);
+  --primary-foreground: oklch(100% 0 0);
+  --muted-foreground: oklch(71% 0.035 257);
+  --accent: oklch(27% 0.04 260);
+  --border: oklch(37% 0.04 257 / 0.45);
+  --surface: oklch(13% 0.02 265);
+  --surface-2: oklch(21% 0.04 265);
+  --cyan: oklch(71.5% 0.126 215);
+  --emerald: oklch(69.6% 0.15 162);
+  --spo: oklch(85% 0.19 160);
+  --spo-foreground: oklch(18% 0.02 160);
+  --peach: oklch(84% 0.115 65);
+  --peach-foreground: oklch(18% 0.03 55);
+  --gradient-brand: linear-gradient(135deg, var(--primary), var(--cyan));
+  --shadow-glow: 0 0 0 1px var(--primary), 0 0 24px -4px oklch(58.5% 0.204 277 / 0.5);
+  --shadow-card: 0 8px 24px -4px oklch(0% 0 0 / 0.45);
+}
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-cyan: var(--cyan);
+  --color-emerald: var(--emerald);
+  --color-spo: var(--spo);
+  --color-spo-foreground: var(--spo-foreground);
+  --color-peach: var(--peach);
+  --color-peach-foreground: var(--peach-foreground);
+
+  --radius-sm: calc(var(--radius));
+  --radius-md: calc(var(--radius) + 2px);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --shadow-glow: var(--shadow-glow);
+  --shadow-card: var(--shadow-card);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.03em;
+  }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(90deg, oklch(37% 0.04 257 / 0.18) 1px, transparent 1px),
+    linear-gradient(oklch(37% 0.04 257 / 0.18) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.text-gradient {
+  background: var(--gradient-brand);
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 600px;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.animate-draw {
+  stroke-dasharray: 600;
+  animation: 2.2s ease-out forwards draw;
+}
+
+.animate-pulse-dot {
+  transform-origin: 50%;
+  transform-box: fill-box;
+  animation: 2s ease-in-out infinite pulse-dot;
+}
+
+.animate-fade-up {
+  animation: 0.8s ease-out both fade-up;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(58.5% 0.204 277 / 0.15),
+    transparent
+  ) 0 0 / 200% 100%;
+  animation: 2.5s linear infinite shimmer;
+}
